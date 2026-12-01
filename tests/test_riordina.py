@@ -112,6 +112,33 @@ class PlanTests(Base):
         righe=[json.loads(r) for r in Path(out['giornale']).read_text(encoding='utf-8').splitlines()]
         self.assertEqual([r.get('cartella') or r['da'] for r in righe],['Finanze','Finanze/Bollette','fattura.pdf','Personale','Foto mare'])
 
+    def test_count_covers_only_what_moves(self):
+        # Una radice ampia, come la cartella utente, ha file che altri programmi scrivono durante il riordino.
+        self.put('fattura.pdf'); self.put('Altro/a.txt'); self.put('Altro/b.txt')
+        rename=os.rename
+        def busy(src,dst):
+            rename(src,dst); (self.root/'Altro'/'cache.tmp').write_text('nuovo')
+        with patch.object(m.os,'rename',busy):
+            out,code=m.execute(self.plan(('fattura.pdf','Finanze/fattura.pdf')))
+        self.assertEqual((code,out['conteggio']),(0,{'prima':1,'dopo':1}))
+
+    def test_count_reports_change_inside_moved_folder(self):
+        self.put('Foto mare/1.jpg'); self.put('Foto mare/2.jpg')
+        rename=os.rename
+        def busy(src,dst):
+            rename(src,dst); (Path(dst)/'3.jpg').write_text('nuovo')
+        with patch.object(m.os,'rename',busy):
+            out,code=m.execute(self.plan(('Foto mare','Personale/Foto mare')))
+        self.assertEqual((code,out['errore'],out['conteggio']),(1,None,{'prima':2,'dopo':3}))
+
+    def test_count_skips_metadata_and_links(self):
+        self.put('.DS_Store','finder'); self.put('Varie/Thumbs.db','win'); self.put('Varie/a.txt')
+        self.assertEqual(m.count_files(self.root/'.DS_Store'),0)
+        self.assertEqual(m.count_files(self.root/'Varie/a.txt'),1)
+        target=self.base/'fuori'; target.mkdir(); (target/'x.txt').write_text('x')
+        junction(target,self.root/'Varie'/'link')
+        self.assertEqual(m.count_files(self.root/'Varie'),1)
+
     def test_collision_stops_everything(self):
         self.put('a.pdf'); self.put('b.pdf'); self.put('Finanze/b.pdf','altro')
         out,code=m.execute(self.plan(('a.pdf','Finanze/a.pdf'),('b.pdf','Finanze/b.pdf')))

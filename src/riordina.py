@@ -328,10 +328,20 @@ def only_metadata(folder):
         return entries
     return None
 
-def count_files(root):
-    # File sotto la radice, senza seguire link e junction: gli spostamenti non devono cambiarne il numero.
+def count_files(path):
+    # File di ciò che una mossa sposta, il percorso stesso se è un file, senza seguire link e junction:
+    # la mossa non deve cambiarne il numero. Contare solo questo tiene il costo proporzionale al piano,
+    # anche con una radice ampia come la cartella utente, dove altri programmi scrivono di continuo.
     # I metadati restano fuori: il Finder li crea quando vuole, e vuote li toglie.
-    total, stack = 0, [root]
+    try:
+        info = os.stat(path, follow_symlinks=False)
+    except OSError:
+        return 0
+    if is_link(info):
+        return 0
+    if not stat.S_ISDIR(info.st_mode):
+        return int(Path(path).name.casefold() not in METADATA)
+    total, stack = 0, [path]
     while stack:
         try:
             with os.scandir(stack.pop()) as listing:
@@ -380,9 +390,8 @@ def execute(plan_path, dry_run=False):
               'gia_fatte': states.count('fatta'), 'problemi': problems}
     if problems or dry_run:
         return report, int(bool(problems))
-    done, error, removed, kept = 0, None, [], []
+    done, error, removed, kept, before, after = 0, None, [], [], 0, 0
     with lock(plan_path.parent), open(journal, 'a', encoding='utf-8') as log:
-        before = count_files(root)
         for (src, dst), state in zip(moves, states):
             if state != 'da_fare':
                 continue
@@ -393,8 +402,11 @@ def execute(plan_path, dry_run=False):
                 note(log, da=src, a=dst)
                 if os.path.lexists(root / dst):
                     raise FileExistsError(f'Destinazione comparsa durante il riordino: {dst}')
+                files = count_files(root / src)
                 os.rename(root / src, root / dst)
                 done += 1
+                before += files
+                after += count_files(root / dst)
             except OSError as exc:
                 error = {'da': src, 'a': dst, 'errore': str(exc)}
                 break
@@ -419,7 +431,6 @@ def execute(plan_path, dry_run=False):
             except OSError as exc:
                 error = {'vuota': folder, 'errore': str(exc)}
                 break
-        after = count_files(root)
     report.update(eseguite=done, errore=error, cartelle_rimosse=removed, cartelle_rimaste=kept,
                   conteggio={'prima': before, 'dopo': after}, giornale=str(journal))
     return report, int(bool(error) or before != after)
