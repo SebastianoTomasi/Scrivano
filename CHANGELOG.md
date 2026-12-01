@@ -2,6 +2,17 @@
 
 Voci per data, dalla più recente, una per data: le modifiche dello stesso giorno si aggiungono alla sua voce. La data fa da versione. Un'istanza registra quella dei suoi modelli e, aggiornandosi, rilegge anche la voce di quel giorno, che nel frattempo può essersi allungata: per questo le azioni si scrivono in modo che ripeterle non faccia danni. Ogni voce dice cosa cambia; **Azioni per l'istanza** dice cosa adattare in un'installazione già presente, seguendo [AGGIORNA.md](./AGGIORNA.md).
 
+## 2026-12-01
+
+Un riordino costa quanto il piano, non quanto la radice.
+
+- `riordina.py esegui` conta i file solo di ciò che sposta, all'origine prima e alla destinazione dopo, invece di contare due volte l'intera radice. Con la cartella utente come radice, per portare un file da Download al Desktop, il conteggio prendeva minuti e falliva per i file che altri programmi scrivevano nel frattempo. `conteggio` riporta ora le somme delle mosse eseguite.
+- Modello di `MANUTENZIONE.md`: «Spostare» rimanda al formato del piano nel README dello strumento.
+
+**Azioni per l'istanza:**
+
+- In `MANUTENZIONE.md` del Desktop, in «Spostare», collega il formato del piano al README dello strumento, sezione «Riordino», se non c'è già un rimando.
+
 ## 2026-10-27
 
 Lo strumento separa il prodotto da ciò che serve a svilupparlo: script, configurazione d'esempio e modelli passano in `src/`. L'agente trova le risposte partendo dalla mappa già nel contesto, chiude il proprio lavoro prima di finire e sposta e butta solo in modo recuperabile.
