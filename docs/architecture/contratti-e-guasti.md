@@ -42,7 +42,7 @@ Risponde a `consistency-boundaries`.
 - **Il giornale precede la mossa.** Una riga annotata e non eseguita è possibile; una mossa eseguita e non annotata no. Una mossa risulta già fatta solo se il giornale la registra.
 - **Un riordino alla volta.** `riordina.lock`, accanto al piano, impedisce due esecuzioni insieme.
 - **Riordino e rilevatore non si coordinano.** Una scansione durante o dopo un riordino vede ogni spostamento come una cancellazione più un'aggiunta. Per questo all'installazione il riordino, e la scelta di esclusioni e profondità fatta sull'inventario, precedono la prima scansione: dopo, ogni cambio di copertura costa eventi.
-- **Il conteggio dei file controlla il resto.** Il riordinatore conta i file prima e dopo: se il numero cambia, qualcos'altro ha toccato la cartella nel frattempo.
+- **Il conteggio dei file controlla ciò che si sposta.** Il riordinatore conta i file di ogni mossa all'origine, prima, e alla destinazione, dopo: se il numero cambia, qualcos'altro ha toccato ciò che si spostava. Il resto della radice non si conta: in una radice ampia, come la cartella utente, altri programmi scrivono di continuo, e contarla renderebbe il riordino lento e il controllo falso.
 
 ## Guasti e degrado
 

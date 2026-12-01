@@ -49,7 +49,7 @@ Quando e perché, in [AGENTS.md](./AGENTS.md#come-lavorare). I comandi usano il 
 
 Una rinomina di cartella si chiude così, con `review --prefix` sulla vecchia e sulla nuova, dopo aver controllato che i file `changed` o `only_from` di `folder_renames` non tocchino note o fonti.
 
-**Spostare.** Vale per ogni spostamento e ogni rinomina, anche di un solo file: una rinomina è una mossa con la stessa cartella e un nome nuovo, e una che cambia solo maiuscole passa da un nome intermedio, in due piani. Dopo il sì dell'utente, scrivi un piano piccolo in `{{strumento}}/src/.stato/`, con un nome nuovo, ed eseguilo con `{{python}} "{{strumento}}/src/riordina.py" esegui`: non sovrascrive, annota le mosse e permette di annullarle; lì piano e giornale restano fuori dalla coda. Lo spostamento compare poi come una cancellazione più un'aggiunta: aggiorna i link e chiudile insieme.
+**Spostare.** Vale per ogni spostamento e ogni rinomina, anche di un solo file: una rinomina è una mossa con la stessa cartella e un nome nuovo, e una che cambia solo maiuscole passa da un nome intermedio, in due piani. Dopo il sì dell'utente, scrivi un piano piccolo, nel formato del [README dello strumento](<{{strumento}}/README.md#riordino>), in `{{strumento}}/src/.stato/`, con un nome nuovo, ed eseguilo con `{{python}} "{{strumento}}/src/riordina.py" esegui`: non sovrascrive, annota le mosse e permette di annullarle; lì piano e giornale restano fuori dalla coda. Lo spostamento compare poi come una cancellazione più un'aggiunta: aggiorna i link e chiudile insieme.
 
 **Buttare.** Dopo il sì dell'utente, nel Cestino con questi comandi, così si recupera. Prima togli i link che portavano lì.
 
