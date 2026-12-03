@@ -2,6 +2,18 @@
 
 Voci per data, dalla più recente, una per data: le modifiche dello stesso giorno si aggiungono alla sua voce. La data fa da versione. Un'istanza registra quella dei suoi modelli e, aggiornandosi, rilegge anche la voce di quel giorno, che nel frattempo può essersi allungata: per questo le azioni si scrivono in modo che ripeterle non faccia danni. Ogni voce dice cosa cambia; **Azioni per l'istanza** dice cosa adattare in un'installazione già presente, seguendo [AGGIORNA.md](./AGGIORNA.md).
 
+## 2026-12-03
+
+Le note si trovano cercando per frasi.
+
+- Modello di `MANUTENZIONE.md`: in «Note, fonti e cartelle», una frase per riga nelle note e nelle fonti scritte dall'agente, in righe fino a 500 caratteri.
+  La ricerca integrata di Claude non mostra le righe più lunghe, e quella dalla shell restituisce il paragrafo intero.
+  Tabelle e frasi che non si dividono possono restare lunghe; le note già scritte cambiano forma solo quando si riscrivono.
+
+**Azioni per l'istanza:**
+
+- In `MANUTENZIONE.md` del Desktop, in «Note, fonti e cartelle», aggiungi la voce «Una frase per riga» del modello, se non c'è già.
+
 ## 2026-12-01
 
 Un riordino costa quanto il piano, non quanto la radice.

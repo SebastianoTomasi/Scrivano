@@ -6,6 +6,10 @@ Prima di scrivere, leggi la nota canonica del tema, se c'è: un duplicato invecc
 
 - **Nota canonica.** Nome del tema in maiuscolo, con trattini bassi (`BOLLETTE_CASA.md`). Testo leggibile, senza campi vuoti o frontmatter obbligatori: sintesi in apertura, stato corrente con la data, decisioni prese, provvisorie e aperte, questioni da chiarire, collegamenti, fonti; solo le sezioni che servono.
 - **Fonti.** I materiali usati per una nota (ricerche, preventivi, estratti) stanno in `FONTI/` accanto alla nota, con nomi `TIPO_TEMA_AAAA-MM-GG` (`PREVENTIVO_CUCINA_2026-03-02.pdf`); una fonte trascritta in Markdown apre con provenienza e data. Gli originali (contratti, referti, documenti d'identità) restano nelle loro cartelle: la nota li collega senza copiarli.
+- **Una frase per riga.** Nelle note e nelle fonti che scrivi, come le ricerche, ogni frase sta su una riga sua, in righe fino a 500 caratteri: la ricerca integrata di Claude non mostra le righe più lunghe, e quella dalla shell restituisce il paragrafo intero.
+  Una frase che supera il limite si divide dopo un «;» o un «:».
+  Una riga di tabella o una frase che non si divide restano lunghe quando stringerle rovinerebbe il testo.
+  Le righe già scritte restano come sono finché non le riscrivi; le fonti trascritte e i documenti di altri restano come sono arrivati.
 - **Cartelle nuove.** In PascalCase ASCII, salvo convenzioni locali o dei repository; i nomi esistenti restano riconoscibili. Repository e progetti mantengono percorsi, nomi e istruzioni propri.
 
 ## Pagine del sistema
