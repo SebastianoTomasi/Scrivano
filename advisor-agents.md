@@ -173,3 +173,15 @@ Disclose unread material that could affect those conclusions.
 Explain the project's documentation conventions from its local advisor files.
 For the advisor's broader design and rationale, direct the user to its own
 repository: <https://github.com/SebastianoTomasi/delivery-process-advisor>.
+
+## One sentence per line
+
+In the Markdown files you write, put each sentence on a line of its own and
+keep every line within 500 characters. A search returns whole lines: a
+paragraph on one line floods the result, and some hosts' search tools leave a
+line over the limit out altogether, so its text cannot be found the way the
+reading guidance finds it. A sentence over the limit breaks after a semicolon
+or a colon. A table row, or a sentence that cannot be shortened without
+spoiling it, may stay longer. Lines already written stay as they are until you
+rewrite them, material copied from elsewhere keeps its form, and text you add
+to a document wrapped at a fixed width keeps to that width.
